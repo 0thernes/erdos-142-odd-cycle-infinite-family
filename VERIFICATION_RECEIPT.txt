@@ -1,0 +1,26 @@
+# Verification Receipt — Infinite Odd-Cycle Shannon-Capacity Family & Four World Records
+Date: 2026-12-15 UTC
+Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+
+## 1. Exact Zero-Float Python Verifier (`python3 -I -B verify.py --controls`)
+=== VERIFYING INFINITE FAMILY (j=1..50) AND 4 EXPLICIT RECORDS ===
+  [PASS] C_25 (p= 144, ['T3c', 'T3c', 'C4b']): Theta(C_25) >= 12.344900235675682 (exact 15-dec floor, 158 digits)
+  [PASS] C_41 (p= 432, ['T3c', 'T3c', 'T3c', 'C4b']): Theta(C_41) >= 20.356925009821411 (exact 15-dec floor, 566 digits)
+  [PASS] C_57 (p=1296, ['T3c', 'T3e', 'T3c', 'T3c', 'C4b']): Theta(C_57) >= 28.362024696562072 (exact 15-dec floor, 1883 digits)
+  [PASS] C_73 (p=1296, ['T3e', 'T3e', 'T3c', 'T3c', 'C4b']): Theta(C_73) >= 36.364873243254030 (exact 15-dec floor, 2023 digits)
+=== RUNNING 2 ADVERSARIAL NEGATIVE CONTROLS ===
+  [CONTROL 1 REJECTED OK] C_25 target +1 ULP: C_25 lower bound failed: 12344900235675683^144 > M*10^(15*144)
+  [CONTROL 2 REJECTED OK] tampered polynomial surplus: polynomial mismatch at j=1
+ALL 2/2 NEGATIVE CONTROLS REJECTED AS REQUIRED.
+
+## 2. Zero-Mathlib Lean 4.35.0 Build, Axiom Audit & Fresh Leanchecker
+>>> lake build
+Build completed successfully (12 jobs).
+>>> lake env lean -DwarningAsError=true VerifyAxioms.lean
+'Solution.t1_infinite_family_cgr_beat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.t2_c25_new_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.t3_c41_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.t4_c57_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.t5_c73_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+>>> lake env leanchecker --fresh Solution
+EXIT 0 (ALL INFINITE-FAMILY LEAN + LEANCHECKER CHECKS PASSED)

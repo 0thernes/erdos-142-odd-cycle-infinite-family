@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorems": [
+    { "challenge": "Challenge.T1_InfiniteFamilyCGRBeatStmt", "solution": "Solution.t1_infinite_family_cgr_beat" },
+    { "challenge": "Challenge.T2_C25NewRecordStmt", "solution": "Solution.t2_c25_new_world_record" },
+    { "challenge": "Challenge.T3_C41WorldRecordStmt", "solution": "Solution.t3_c41_world_record" },
+    { "challenge": "Challenge.T4_C57WorldRecordStmt", "solution": "Solution.t4_c57_world_record" },
+    { "challenge": "Challenge.T5_C73WorldRecordStmt", "solution": "Solution.t5_c73_world_record" }
+  ]
+}

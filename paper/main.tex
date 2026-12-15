@@ -1,0 +1,96 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Infinite-Family Odd-Cycle Shannon-Capacity Improvements]{An Infinite Family of Odd-Cycle Shannon-Capacity Improvements\\over Codenotti--Gerace--Resta (2003) and Four Machine-Checked World Records ($C_{25}, C_{41}, C_{57}, C_{73}$)}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Preprint (not peer reviewed). AI coding and proof-engineering assistants were used during authoring, substitution-chain search, and Lean 4 formalization; all theorems are machine-checked from scratch in zero-Mathlib Lean 4.35.0 and replayed by \texttt{leanchecker --fresh}.}
+\date{December 15, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish an infinite family of strict improvements over the fourth-power odd-cycle independent-set theorem of Codenotti, Gerace, and Resta (2003), together with four explicit 15-decimal machine-checked Shannon-capacity lower bounds, all formally verified end-to-end in standalone zero-Mathlib Lean~4.35.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, independently replayed by \texttt{leanchecker --fresh}). Specifically, for every integer $j \ge 1$, setting $k = 2j + 1$, $n = 8k + 1 = 16j + 9$, and $M_k = 4k^2 + j = (n^2 - n - 8)/16$, composing the $H^*$-invariant $n^2$-port system with the 57-word Buys--Polak--Zuiddam code \texttt{C4b} produces an explicit independent set in $C_n^{\boxtimes 16}$ of exact cardinality
+\[
+  \alpha\!\left(C_{16j+9}^{\boxtimes 16}\right)
+  \ge \bigl(M_k^4 + 6(M_k - 2)^2 + 8(M_k - 2) + 6\bigr)\, n^8
+  > (M_k n^2)^4 \qquad (\forall j \ge 1),
+\]
+strictly surpassing the $16$th-power lift of Codenotti--Gerace--Resta Theorem~1 across infinitely many odd cycles $C_{25}, C_{41}, C_{57}, C_{73}, C_{89}, \dots$. Optimizing iterated substitution chains over the Buys--Polak--Zuiddam tables \texttt{T3c}, \texttt{T3e}, and \texttt{C4b} yields four kernel-certified 15-decimal lower bounds:
+$\Theta(C_{25}) \ge 12.344900235675682$ ($p = 144$, improving our November~2026 MathWorld-cited bound $12.344196091426841$ by $+0.000704$),
+$\Theta(C_{41}) \ge 20.356925009821411$ ($p = 432$, $+0.007977$ over CGR~2003),
+$\Theta(C_{57}) \ge 28.362024696562072$ ($p = 1296$, $+0.005651$ over CGR~2003), and
+$\Theta(C_{73}) \ge 36.364873243254030$ ($p = 1296$, $+0.004370$ over CGR~2003).
+Determining the exact Shannon capacity $\Theta(C_n)$ for any odd $n \ge 7$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Main Theorems}
+
+For an odd integer $n \ge 5$, let $C_n$ denote the $n$-cycle and $\Theta(C_n) = \sup_{d \ge 1} \alpha(C_n^{\boxtimes d})^{1/d}$ its Shannon capacity \cite{shannon1956,lovasz1979}. Codenotti, Gerace, and Resta \cite[Theorem~1 and Table~1]{cgr2003} established the fourth-power lower bound $\alpha(C_n^{\boxtimes 4}) \ge M_k n^2$ for every $n = 8k + 1$ with odd $k \ge 3$, where $M_k = 4k^2 + \lfloor k/2 \rfloor = (n^2 - n - 8)/16$. Following the coset-quotient $H^* = \langle(1,0,0,2),(0,1,0,4)\rangle$ port construction of \cite{donahue2026torus} and the 7-letter separation calculus (\texttt{T3c}, \texttt{T3e}, \texttt{C4b}) of Buys, Polak, and Zuiddam \cite{bpz2026lean}, we prove:
+
+\begin{theorem}[Universal Infinite-Family Improvement over CGR 2003 Theorem 1]\label{thm:inf}
+For every integer $j \ge 1$, let $k = 2j + 1$, $n = 8k + 1 = 16j + 9$, $M_k = 4k^2 + j$, and $m = M_k - 2$. Then
+\[
+  \alpha\!\left(C_n^{\boxtimes 16}\right)
+  \ge \bigl(M_k^4 + 6m^2 + 8m + 6\bigr)\, n^8
+  = \bigl(M_k^4 + 6M_k^2 - 16M_k + 14\bigr)\, n^8
+  > (M_k n^2)^4.
+\]
+Consequently, $\Theta(C_{16j+9}) > (M_k n^2)^{1/4}$ for every $j \ge 1$.
+\end{theorem}
+
+\begin{proof}
+By \texttt{WorldRecords.hstarOddRichPortSystem}, for every odd $k \ge 3$ the $H^*$-coset staircase realizes a 7-letter separation system in $C_n^{\boxtimes 4}$ with exact class cardinalities $B = (M_k - 1)n^2$, $N = (M_k - 2)n^2$, and $A = D = O = H = V = n^2$. Applying the terminal 4-word code \texttt{C4b} (57 words) and flattening $(C_n^{\boxtimes 4})^{\boxtimes 4} \simeq C_n^{\boxtimes 16}$ yields an independent set of exact size $P(m) \cdot n^8$, where direct polynomial expansion over the 57 words of \texttt{C4b} with $B = m + 1$, $N = m$, and $A=D=O=H=V=1$ gives
+\[
+  P(m) = m^4 + 8m^3 + 30m^2 + 40m + 22
+       = (m + 2)^4 + (6m^2 + 8m + 6)
+       > (m + 2)^4 = M_k^4.
+\]
+All steps are kernel-checked for arbitrary $j \ge 1$ in \texttt{Solution.t1\_infinite\_family\_cgr\_beat}.
+\end{proof}
+
+\begin{theorem}[Four Machine-Checked 15-Decimal Lower Bounds]\label{thm:four}
+There exist explicit independent sets in $C_n^{\boxtimes p}$ certifying the four integer inequalities in Table~\ref{tab:records} (all proved inside Lean~4.35.0 via 32-digit monotone scaling certificates with zero \texttt{native\_decide}).
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Kernel-checked lower bounds for $C_{25}, C_{41}, C_{57}, C_{73}$ versus prior published baselines.}
+\label{tab:records}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Cycle & Prior baseline & Power $p$ & Chain & Certified 15-decimal bound & Gain \\
+\midrule
+$C_{25}$ & $12.344196091426841$ \cite{donahue2026torus} & $144$ & \texttt{T3c,T3c,C4b} & $\mathbf{12.344900235675682}$ & $+0.000704$ \\
+$C_{41}$ & $20.348948436537$ \cite{cgr2003} & $432$ & \texttt{T3c}$^3$\texttt{,C4b} & $\mathbf{20.356925009821411}$ & $+0.007977$ \\
+$C_{57}$ & $28.356374077815$ \cite{cgr2003} & $1296$ & \texttt{T3c,T3e,T3c}$^2$\texttt{,C4b} & $\mathbf{28.362024696562072}$ & $+0.005651$ \\
+$C_{73}$ & $36.360503711693$ \cite{cgr2003} & $1296$ & \texttt{T3e}$^2$\texttt{,T3c}$^2$\texttt{,C4b} & $\mathbf{36.364873243254030}$ & $+0.004370$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Epistemic Boundaries]
+Lean~4.35.0 proves the exact finite integer independent-set existence and power inequalities $(t_n)^p \le M \cdot (10^{15})^p$ end-to-end; passing from $\alpha(C_n^{\boxtimes p}) \ge M$ to $\Theta(C_n) \ge M^{1/p}$ uses the definition $\Theta(G) = \sup_d \alpha(G^{\boxtimes d})^{1/d}$ outside Lean. Exact last-digit tightness $(t_n + 1)^p > M \cdot (10^{15})^p$ is verified in \texttt{verify.py}. Prior-work baselines for $C_{41}, C_{57}, C_{73}$ reflect Codenotti--Gerace--Resta (2003) Theorem~1 / Table~1; we did not perform an exhaustive sweep of unpublished private tables beyond the literature cited below, and determining the exact value of $\Theta(C_n)$ for odd $n \ge 7$ remains open.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{shannon1956} C.~E.~Shannon, \emph{The zero error capacity of a noisy channel}, IRE Trans.\ Inform.\ Theory \textbf{2} (1956), 8--19.
+\bibitem{lovasz1979} L.~Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans.\ Inform.\ Theory \textbf{25} (1979), 1--7.
+\bibitem{cgr2003} B.~Codenotti, I.~Gerace, and G.~Resta, \emph{Some remarks on the Shannon capacity of odd cycles}, Ars Combin.\ \textbf{66} (2003), 243--257.
+\bibitem{bpz2026lean} P.~Buys, S.~Polak, and J.~Zuiddam, \emph{shannon-capacity-lean}, \url{https://github.com/spectra-research/shannon-capacity-lean} (2026).
+\bibitem{donahue2026torus} A.~S.~Donahue, \emph{Zero-Error Torus Frontier}, \url{https://github.com/0thernes/zero-error-torus-frontier} (2026).
+\end{thebibliography}
+
+\end{document}
