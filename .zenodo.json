@@ -1,0 +1,21 @@
+{
+  "title": "Universal Infinite-Family Odd-Cycle Shannon-Capacity Improvement (C_{16j+9}) and Four 15-Decimal Records (C_25, C_41, C_57, C_73)",
+  "upload_type": "software",
+  "description": "End-to-end zero-Mathlib Lean 4.35.0 formalization (5/5 theorems strictly in [propext, Classical.choice, Quot.sound], zero sorry, zero native_decide, leanchecker --fresh Solution EXIT 0) and exact integer Python verifier proving universally for all j >= 1 (n = 16j+9, M_k = (n^2-n-8)/16) that alpha(C_n^{box 16}) >= (M_k^4 + 6 M_k^2 - 16 M_k + 14) n^8 > (M_k n^2)^4 (beating Codenotti-Gerace-Resta 2003 Theorem 1 across infinitely many odd cycles), together with four 15-decimal machine-checked Shannon-capacity lower bounds: Theta(C_25) >= 12.344900235675682, Theta(C_41) >= 20.356925009821411, Theta(C_57) >= 28.362024696562072, and Theta(C_73) >= 36.364873243254030. Unrefereed preprint prepared with AI assistance under human direction.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Shannon capacity",
+    "odd cycles",
+    "zero-error information theory",
+    "Codenotti-Gerace-Resta",
+    "Lean 4",
+    "formal verification"
+  ]
+}
