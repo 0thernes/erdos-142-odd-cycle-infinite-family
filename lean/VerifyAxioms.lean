@@ -1,4 +1,8 @@
-import Solution
+module
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+
+public import Solution
 
 #print axioms Solution.t1_infinite_family_cgr_beat
 #print axioms Solution.t2_c25_new_world_record

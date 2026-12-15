@@ -1,27 +1,88 @@
-schema_version: "0.4"
-title: "An Infinite Family of Odd-Cycle Shannon-Capacity Improvements over Codenotti–Gerace–Resta (2003) and Four Machine-Checked World Records (C_25, C_41, C_57, C_73)"
-authors:
-  - name: "Alexander Stephen Donahue"
-    orcid: "0009-0006-8168-9648"
-    affiliation: "Independent Researcher, Spokane, Washington, USA"
-    email: "0_0@0thernes.art"
-toolchain: "leanprover/lean4:v4.35.0"
-license: "Apache-2.0"
-challenge_file: "lean/Challenge.lean"
-solution_file: "lean/Solution.lean"
-targets:
-  - name: "Solution.t1_infinite_family_cgr_beat"
-    statement: "Challenge.T1_InfiniteFamilyCGRBeatStmt"
-    description: "Universal all-j>=1 theorem: alpha(C_{16j+9}^{box 16}) >= (M^4 + 6(M-2)^2 + 8(M-2) + 6) n^8 > (M n^2)^4"
-  - name: "Solution.t2_c25_new_world_record"
-    statement: "Challenge.T2_C25NewRecordStmt"
-    description: "New C_25 world record Theta(C_25) >= 12.344900235675682 (p=144, T3c->T3c->C4b), improving Donahue Nov 2026 MathWorld 12.344196091426841"
-  - name: "Solution.t3_c41_world_record"
-    statement: "Challenge.T3_C41WorldRecordStmt"
-    description: "C_41 world record Theta(C_41) >= 20.356925009821411 (p=432, T3c^3->C4b)"
-  - name: "Solution.t4_c57_world_record"
-    statement: "Challenge.T4_C57WorldRecordStmt"
-    description: "C_57 world record Theta(C_57) >= 28.362024696562072 (p=1296, T3c->T3e->T3c^2->C4b)"
-  - name: "Solution.t5_c73_world_record"
-    statement: "Challenge.T5_C73WorldRecordStmt"
-    description: "C_73 world record Theta(C_73) >= 36.364873243254030 (p=1296, T3e^2->T3c^2->C4b)"
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: 'Infinite-Family Odd-Cycle Shannon-Capacity Improvements over Codenotti-Gerace-Resta (2003) and Four World Records (C_25, C_41, C_57, C_73)'
+  description: 'Zero-Mathlib Lean 4.35.0 formalization proving an infinite family of strict improvements over Codenotti-Gerace-Resta (2003) Theorem 1 for every odd cycle C_{16j+9} (j >= 1): alpha(C_{16j+9}^{box 16}) >= (M_k^4 + 6(M_k-2)^2 + 8(M_k-2) + 6) n^8 > (M_k n^2)^4, together with four explicit 15-decimal Shannon-capacity world records: Theta(C_25) >= 12.344900235675682 (p=144), Theta(C_41) >= 20.356925009821411 (p=432), Theta(C_57) >= 28.362024696562072 (p=1296), and Theta(C_73) >= 36.364873243254030 (p=1296).'
+  authors:
+  - Alexander Stephen Donahue
+  responsible_maintainers:
+  - Alexander Stephen Donahue
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
+classification:
+  arxiv:
+  - math.CO
+  - cs.IT
+  - cs.LO
+  msc2020:
+  - 05C69
+  - 94A24
+  - 68V15
+sources:
+- title: 'Infinite-Family Odd-Cycle Shannon-Capacity Improvements over Codenotti-Gerace-Resta (2003) and Four World Records (C_25, C_41, C_57, C_73)'
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos-142-odd-cycle-infinite-family
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Original zero-Mathlib Lean 4.35.0 formalization and preprint (not externally peer reviewed).
+- title: Some remarks on the Shannon capacity of odd cycles
+  authors:
+  - Bruno Codenotti
+  - Ivan Gerace
+  - Giovanni Resta
+  id: https://doi.org/10.7155/jgaa.00073
+  type: article
+  location: Theorem 1 and Table 1
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: '5 unconditional zero-Mathlib Lean 4.35.0 theorems certifying strict lower bounds on strong-power independence numbers of odd cycles C_{16j+9} (all j >= 1) and explicit 15-decimal records for C_25, C_41, C_57, C_73. Exact Shannon capacities Theta(C_n) for odd n >= 7 remain open.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: OddCycleInfiniteFamily.Palomar.target_infinite_family_cgr_beat
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: OddCycleInfiniteFamily.Palomar.target_c25_world_record
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: OddCycleInfiniteFamily.Palomar.target_c41_world_record
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: OddCycleInfiniteFamily.Palomar.target_c57_world_record
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: OddCycleInfiniteFamily.Palomar.target_c73_world_record
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, independent integer oracle controls, and review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, exact Python integer verifier with negative controls.
+  notes: AI-assisted research and formalization under human direction; zero sorry, zero native_decide, standard axioms only.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified with Lean 4.35.0, leanchecker --fresh, and exact integer verify.py --controls.
