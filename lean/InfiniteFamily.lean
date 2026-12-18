@@ -18,10 +18,10 @@ public import ZeroErrorFrontier.WorldRecords
    strictly surpassing Codenotti–Gerace–Resta (2003) Theorem 1 for infinitely many odd cycles
    `C_{25}, C_{41}, C_{57}, C_{73}, C_{89}, ...` simultaneously.
 2. **Four Explicit 15-Decimal World Records:**
-   - `C₂₅` (`p = 144`, `T3c -> T3c -> C4b`): `Θ(C₂₅) ≥ 12.344900235675683` (strictly beats Donahue Nov 2026 MathWorld `12.344196091426841`)
-   - `C₄₁` (`p = 432`, `T3c^3 -> C4b`):      `Θ(C₄₁) ≥ 20.356925009821413` (`+0.007977` over CGR 2003 Table 1)
-   - `C₅₇` (`p = 1296`, `T3c->T3e->T3c^2->C4b`): `Θ(C₅₇) ≥ 28.362024696562074` (`+0.005651` over CGR 2003 Table 1)
-   - `C₇₃` (`p = 1296`, `T3e^2->T3c^2->C4b`):    `Θ(C₇₃) ≥ 36.364873243254031` (`+0.004370` over CGR 2003 Theorem 1)
+   - `C₂₅` (`p = 144`, `T3c -> T3c -> C4b`): `Θ(C₂₅) ≥ 12.344900235675682` (strictly beats Donahue Nov 2026 MathWorld `12.344196091426841`)
+   - `C₄₁` (`p = 432`, `T3c^3 -> C4b`):      `Θ(C₄₁) ≥ 20.356925009821411` (`+0.007977` over CGR 2003 Table 1)
+   - `C₅₇` (`p = 1296`, `T3c->T3e->T3c^2->C4b`): `Θ(C₅₇) ≥ 28.362024696562072` (`+0.005651` over CGR 2003 Table 1)
+   - `C₇₃` (`p = 1296`, `T3e^2->T3c^2->C4b`):    `Θ(C₇₃) ≥ 36.364873243254030` (`+0.004370` over CGR 2003 Theorem 1)
 -/
 
 namespace InfiniteFamily
@@ -421,5 +421,281 @@ theorem t_c73_world_record :
   exact ⟨sumListSizes codeC4b (tupleSz R4.sz 4), hM,
     powLe_finish hu8 hM_lo (by decide) (by decide)⟩
 
+
+/-- Additive bounds using the substitution chain identified by Eric W. Weisstein. -/
+def lo_weisstein_c57_0 : Letter → Nat
+  | .B => 643302 | .N => 640053 | .A => 3249 | .D => 3249 | .O => 3249 | .H => 3249 | .V => 3249
+
+def lo_weisstein_c57_1 : Letter → Nat
+  | .B => 266263314822733167 | .N => 262229709661778277 | .A => 4053874361279049 | .D => 3993032463859323 | .O => 0 | .H => 4013301664183482 | .V => 4033570864507641
+
+def lo_weisstein_c57_2 : Letter → Nat
+  | .B => 18903103156650951777094237488575 | .N => 18045310426709304907207685607739 | .A => 874707361002765125663949998780 | .D => 823735691793824277735506125519 | .O => 0 | .H => 840652073319598564613902922691 | .V => 857568346746208568850401029833
+
+def lo_weisstein_c57_3 : Letter → Nat
+  | .B => 68382660227257705098507887765435 | .N => 59196874330197367492522153949756 | .A => 9740643832661280563926591560450 | .D => 8047071379922564815362896414477 | .O => 0 | .H => 8602704493300920728069931683871 | .V => 9158234317676940236249642403285
+
+def lo_weisstein_c57_4 : Letter → Nat
+  | .B => 35445639963868125433972475246747 | .N => 22669828726105162189141331525234 | .A => 14733521749695546592767770954484 | .D => 8459733079490875945897469172848 | .O => 0 | .H => 10447226908011625980866526928244 | .V => 12430372219316326000037827681853
+
+theorem t_c57_weisstein_bound :
+    ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 57) 1296) M ∧
+      28362057945182965 ^ 1296 ≤ M * (10 ^ 15) ^ 1296 := by
+  let R0 := (hstarOddRichPortSystem 7 (by omega) (by omega)).toSepRealisation
+  let R1 := repackSep (a := 4) (b := 3) (by omega) (liftT3c R0)
+  let R2 := repackSep (a := 12) (b := 3) (by omega) (liftT3c R1)
+  let R3 := repackSep (a := 36) (b := 3) (by omega) (liftT3c R2)
+  let R4 := repackSep (a := 108) (b := 3) (by omega) (liftT3c R3)
+  have hM : HasIndepSetOfSize (strongPow (cycleGraph 57) 1296) (sumListSizes codeC4b (tupleSz R4.sz 4)) :=
+    hasIndepSet_repackPow (cycleGraph 57) 324 4 _ (by omega) (liftC4b R4)
+  have h0 : ∀ c, lo_weisstein_c57_0 c * 10 ^ 0 ≤ R0.sz c := by
+    intro c; dsimp only [R0]; rw [hstarOddRichPortSystem_sz]; cases c <;> decide
+  have h1 : ∀ c, lo_weisstein_c57_1 c * 10 ^ 0 ≤ R1.sz c :=
+    stepLo_tbl tblT3c lo_weisstein_c57_0 lo_weisstein_c57_1 R0.sz 0 0 0 (by decide) h0 (by intro c; cases c <;> decide)
+  have h2 : ∀ c, lo_weisstein_c57_2 c * 10 ^ 21 ≤ R2.sz c :=
+    stepLo_tbl tblT3c lo_weisstein_c57_1 lo_weisstein_c57_2 R1.sz 0 21 21 (by decide) h1 (by intro c; cases c <;> decide)
+  have h3 : ∀ c, lo_weisstein_c57_3 c * 10 ^ 125 ≤ R3.sz c :=
+    stepLo_tbl tblT3c lo_weisstein_c57_2 lo_weisstein_c57_3 R2.sz 21 62 125 (by decide) h2 (by intro c; cases c <;> decide)
+  have h4 : ∀ c, lo_weisstein_c57_4 c * 10 ^ 439 ≤ R4.sz c :=
+    stepLo_tbl tblT3c lo_weisstein_c57_3 lo_weisstein_c57_4 R3.sz 125 64 439 (by decide) h3 (by intro c; cases c <;> decide)
+  have hM_lo : sumListSizes codeC4b (tupleSz lo_weisstein_c57_4 4) * 10 ^ 1756 ≤ sumListSizes codeC4b (tupleSz R4.sz 4) :=
+    stepFinal_code codeC4b lo_weisstein_c57_4 R4.sz 439 1756 (by decide) h4
+  have hu0 := powLe_base 28362057945182965
+  have hu1 := powLe_sq hu0 (sh := 25) (by decide) (U' := 8044063308859161508888473262) (by decide)
+  have hu2 := powLe_sq hu1 (sh := 25) (by decide) (U' := 6470695451693420200332952576035) (by decide)
+  have hu3 := powLe_sq hu2 (sh := 30) (by decide) (U' := 41869899628565915273332721412527) (by decide)
+  have hu4 := powLe_sq hu3 (sh := 32) (by decide) (U' := 17530884949061841697691067212778) (by decide)
+  have hu5 := powLe_cube hu4 (sh := 62) (by decide) (U' := 53878006551152287061639518176489) (by decide)
+  have hu6 := powLe_cube hu5 (sh := 64) (by decide) (U' := 15639921044297771860721151288031) (by decide)
+  have hu7 := powLe_cube hu6 (sh := 62) (by decide) (U' := 38256362043242796917574588030949) (by decide)
+  have hu8 := powLe_cube hu7 (sh := 63) (by decide) (U' := 55990069470507688290639096934539) (by decide)
+  exact ⟨sumListSizes codeC4b (tupleSz R4.sz 4), hM,
+    powLe_finish hu8 hM_lo (by decide) (by decide)⟩
+
+def lo_weisstein_c73_0 : Letter → Nat
+  | .B => 1742583 | .N => 1737254 | .A => 5329 | .D => 5329 | .O => 5329 | .H => 5329 | .V => 5329
+
+def lo_weisstein_c73_1 : Letter → Nat
+  | .B => 5291817088648727172 | .N => 5243271338868610307 | .A => 48693754653427507 | .D => 48249588699269292 | .O => 0 | .H => 48397593572579934 | .V => 48545598445890576
+
+def lo_weisstein_c73_2 : Letter → Nat
+  | .B => 14826343193913629703388542733945 | .N => 14418529404899039771191374842993 | .A => 412729999647293617395969630622 | .D => 397941778239321585953153246518 | .O => 0 | .H => 402858174360349225221281815518 | .V => 407774558972270998359479724475
+
+def lo_weisstein_c73_3 : Letter → Nat
+  | .B => 32739514240810122358805921498812 | .N => 30051180442673866878840852283551 | .A => 2790010286141992339916613808354 | .D => 2481891124362945759340145537197 | .O => 0 | .H => 2583618890273998121785452804706 | .V => 2685339743576135790223471318605
+
+def lo_weisstein_c73_4 : Letter → Nat
+  | .B => 36514597935492304671430504757003 | .N => 27898306013659986068809438233169 | .A => 9513309620364071425780511533097 | .D => 6723989910811963051189251017805 | .O => 0 | .H => 7625765982989066464752090474084 | .V => 8526822975704339849331471394897
+
+theorem t_c73_weisstein_bound :
+    ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 73) 1296) M ∧
+      36364902424619381 ^ 1296 ≤ M * (10 ^ 15) ^ 1296 := by
+  let R0 := (hstarOddRichPortSystem 9 (by omega) (by omega)).toSepRealisation
+  let R1 := repackSep (a := 4) (b := 3) (by omega) (liftT3c R0)
+  let R2 := repackSep (a := 12) (b := 3) (by omega) (liftT3c R1)
+  let R3 := repackSep (a := 36) (b := 3) (by omega) (liftT3c R2)
+  let R4 := repackSep (a := 108) (b := 3) (by omega) (liftT3c R3)
+  have hM : HasIndepSetOfSize (strongPow (cycleGraph 73) 1296) (sumListSizes codeC4b (tupleSz R4.sz 4)) :=
+    hasIndepSet_repackPow (cycleGraph 73) 324 4 _ (by omega) (liftC4b R4)
+  have h0 : ∀ c, lo_weisstein_c73_0 c * 10 ^ 0 ≤ R0.sz c := by
+    intro c; dsimp only [R0]; rw [hstarOddRichPortSystem_sz]; cases c <;> decide
+  have h1 : ∀ c, lo_weisstein_c73_1 c * 10 ^ 0 ≤ R1.sz c :=
+    stepLo_tbl tblT3c lo_weisstein_c73_0 lo_weisstein_c73_1 R0.sz 0 0 0 (by decide) h0 (by intro c; cases c <;> decide)
+  have h2 : ∀ c, lo_weisstein_c73_2 c * 10 ^ 25 ≤ R2.sz c :=
+    stepLo_tbl tblT3c lo_weisstein_c73_1 lo_weisstein_c73_2 R1.sz 0 25 25 (by decide) h1 (by intro c; cases c <;> decide)
+  have h3 : ∀ c, lo_weisstein_c73_3 c * 10 ^ 137 ≤ R3.sz c :=
+    stepLo_tbl tblT3c lo_weisstein_c73_2 lo_weisstein_c73_3 R2.sz 25 62 137 (by decide) h2 (by intro c; cases c <;> decide)
+  have h4 : ∀ c, lo_weisstein_c73_4 c * 10 ^ 474 ≤ R4.sz c :=
+    stepLo_tbl tblT3c lo_weisstein_c73_3 lo_weisstein_c73_4 R3.sz 137 63 474 (by decide) h3 (by intro c; cases c <;> decide)
+  have hM_lo : sumListSizes codeC4b (tupleSz lo_weisstein_c73_4 4) * 10 ^ 1896 ≤ sumListSizes codeC4b (tupleSz R4.sz 4) :=
+    stepFinal_code codeC4b lo_weisstein_c73_4 R4.sz 474 1896 (by decide) h4
+  have hu0 := powLe_base 36364902424619381
+  have hu1 := powLe_sq hu0 (sh := 25) (by decide) (U' := 13224061283520885350329427209) (by decide)
+  have hu2 := powLe_sq hu1 (sh := 25) (by decide) (U' := 17487579683031604567761786084840) (by decide)
+  have hu3 := powLe_sq hu2 (sh := 31) (by decide) (U' := 30581544317037975528316301309079) (by decide)
+  have hu4 := powLe_sq hu3 (sh := 31) (by decide) (U' := 93523085281495769709333435589501) (by decide)
+  have hu5 := powLe_cube hu4 (sh := 64) (by decide) (U' := 81800597640569922017982798450373) (by decide)
+  have hu6 := powLe_cube hu5 (sh := 64) (by decide) (U' := 54735542895711202962306621033504) (by decide)
+  have hu7 := powLe_cube hu6 (sh := 64) (by decide) (U' := 16398657298049602051353557770460) (by decide)
+  have hu8 := powLe_cube hu7 (sh := 62) (by decide) (U' := 44098606893479897730026778949290) (by decide)
+  exact ⟨sumListSizes codeC4b (tupleSz R4.sz 4), hM,
+    powLe_finish hu8 hM_lo (by decide) (by decide)⟩
+
+#print axioms t_c57_weisstein_bound
+#print axioms t_c73_weisstein_bound
+
+def mixed_c57_lo0 : Letter → Nat
+  | .B => 643302
+  | .N => 640053
+  | .A => 3249
+  | .D => 3249
+  | .O => 3249
+  | .H => 3249
+  | .V => 3249
+
+def mixed_c57_lo1 : Letter → Nat
+  | .B => 413879687208
+  | .N => 409710066813
+  | .A => 4159064394
+  | .D => 4159064394
+  | .O => 4159064394
+  | .H => 4159064394
+  | .V => 4159064394
+
+def mixed_c57_lo2 : Letter → Nat
+  | .B => 70939268969966568243442702131977
+  | .N => 68796799365977260686714051429910
+  | .A => 2158360724205455976613918078258
+  | .D => 2094450829787752869975121931825
+  | .O => 0
+  | .H => 2115766061224801343003235531986
+  | .V => 2136973367439383747813485265818
+
+def mixed_c57_lo3 : Letter → Nat
+  | .B => 35894700013022163910518526572060
+  | .N => 32662279362129399451411906315356
+  | .A => 3348012098267458552006605609217
+  | .D => 2973910483768125669183163506363
+  | .O => 0
+  | .H => 3097732012609601012311902185835
+  | .V => 3220923430241897244936986173713
+
+def mixed_c57_lo4 : Letter → Nat
+  | .B => 48497892172175261761128945179529
+  | .N => 36059144682805580345874868411828
+  | .A => 13777052777173875300200517643750
+  | .D => 9517921633377844979421328097894
+  | .O => 0
+  | .H => 10895368307087471990502203244890
+  | .V => 12264820971809995881671470181921
+
+theorem t_mixed_c57_lower_bound :
+    ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 57) 864) M ∧
+      28362066152175756 ^ 864 ≤ M * (10 ^ 15) ^ 864 := by
+  let R0 := (hstarOddRichPortSystem 7 (by omega) (by omega)).toSepRealisation
+  let R1 := repackSep (a := 4) (b := 2) (by omega) (liftT2a R0)
+  let R2 := repackSep (a := 8) (b := 3) (by omega) (liftT3c R1)
+  let R3 := repackSep (a := 24) (b := 3) (by omega) (liftT3c R2)
+  let R4 := repackSep (a := 72) (b := 3) (by omega) (liftT3c R3)
+  have hM : HasIndepSetOfSize (strongPow (cycleGraph 57) 864) (sumListSizes codeC4b (tupleSz R4.sz 4)) :=
+    hasIndepSet_repackPow (cycleGraph 57) 216 4 _ (by omega) (liftC4b R4)
+  have h0 : ∀ c, mixed_c57_lo0 c * 10 ^ 0 ≤ R0.sz c := by
+    intro c; dsimp only [R0]; rw [hstarOddRichPortSystem_sz]; cases c <;> decide
+  have h1 : ∀ c, mixed_c57_lo1 c * 10 ^ 0 ≤ R1.sz c :=
+    stepLo_tbl tblT2a mixed_c57_lo0 mixed_c57_lo1 R0.sz 0 0 0 (by decide) h0 (by intro c; cases c <;> decide)
+  have h2 : ∀ c, mixed_c57_lo2 c * 10 ^ 3 ≤ R2.sz c :=
+    stepLo_tbl tblT3c mixed_c57_lo1 mixed_c57_lo2 R1.sz 0 3 3 (by decide) h1 (by intro c; cases c <;> decide)
+  have h3 : ∀ c, mixed_c57_lo3 c * 10 ^ 73 ≤ R3.sz c :=
+    stepLo_tbl tblT3c mixed_c57_lo2 mixed_c57_lo3 R2.sz 3 64 73 (by decide) h2 (by intro c; cases c <;> decide)
+  have h4 : ∀ c, mixed_c57_lo4 c * 10 ^ 282 ≤ R4.sz c :=
+    stepLo_tbl tblT3c mixed_c57_lo3 mixed_c57_lo4 R3.sz 73 63 282 (by decide) h3 (by intro c; cases c <;> decide)
+  have hlo : sumListSizes codeC4b (tupleSz mixed_c57_lo4 4) * 10 ^ 1128 ≤ sumListSizes codeC4b (tupleSz R4.sz 4) :=
+    stepFinal_code codeC4b mixed_c57_lo4 R4.sz 282 1128 (by decide) h4
+  have hu0 := powLe_base 28362066152175756
+  have hu1 := powLe_sq hu0 (sh := 25) (by decide) (U' := 8044067964203936937012527142) (by decide)
+  have hu2 := powLe_sq hu1 (sh := 25) (by decide) (U' := 6470702941273207045943910117357) (by decide)
+  have hu3 := powLe_sq hu2 (sh := 30) (by decide) (U' := 41869996554201732752457004724797) (by decide)
+  have hu4 := powLe_sq hu3 (sh := 32) (by decide) (U' := 17530966114488649742164481418243) (by decide)
+  have hu5 := powLe_sq hu4 (sh := 31) (by decide) (U' := 30733477290734926513923950008572) (by decide)
+  have hu6 := powLe_cube hu5 (sh := 63) (by decide) (U' := 29029202291893688037722209035661) (by decide)
+  have hu7 := powLe_cube hu6 (sh := 63) (by decide) (U' := 24462751598675836301783895823566) (by decide)
+  have hu8 := powLe_cube hu7 (sh := 63) (by decide) (U' := 14639151866725452235811167330388) (by decide)
+  exact ⟨sumListSizes codeC4b (tupleSz R4.sz 4), hM, powLe_finish hu8 hlo (by decide) (by decide)⟩
+
+def mixed_c73_lo0 : Letter → Nat
+  | .B => 1742583
+  | .N => 1737254
+  | .A => 5329
+  | .D => 5329
+  | .O => 5329
+  | .H => 5329
+  | .V => 5329
+
+def mixed_c73_lo1 : Letter → Nat
+  | .B => 3036709104853
+  | .N => 3018165053480
+  | .A => 18515653132
+  | .D => 18515653132
+  | .O => 18515653132
+  | .H => 18515653132
+  | .V => 18515653132
+
+def mixed_c73_lo2 : Letter → Nat
+  | .B => 9222973505140726713789305
+  | .N => 9110691607691549425748096
+  | .A => 111766594450719818998720
+  | .D => 111766594450719818998720
+  | .O => 111766594450719818998720
+  | .H => 111766594450719818998720
+  | .V => 111766594450719818998720
+
+def mixed_c73_lo3 : Letter → Nat
+  | .B => 78523144174490649053243262004104
+  | .N => 75658424881005728232806408298038
+  | .A => 2885871331887745439558380217497
+  | .D => 2783145845378630011035709947841
+  | .O => 0
+  | .H => 2817445864504849459791623226228
+  | .V => 2851431052779356775732841085624
+
+def mixed_c73_lo4 : Letter → Nat
+  | .B => 48801884440889175442761856753400
+  | .N => 43508389397210467600331336720574
+  | .A => 5511170540177942615558069340392
+  | .D => 4779382742910722644740237547603
+  | .O => 0
+  | .H => 5021480856854254395390953204150
+  | .V => 5261347708366569942941087871086
+
+def mixed_c73_lo5 : Letter → Nat
+  | .B => 12440500017954144920330744536738
+  | .N => 8683643276066731950585759959726
+  | .A => 4220136961544884826568968413308
+  | .D => 2714182708757133179907764231452
+  | .O => 0
+  | .H => 3198620122890477441423959763711
+  | .V => 3678088387262986668992576275127
+
+theorem t_mixed_c73_lower_bound :
+    ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 73) 1728) M ∧
+      36364949330019131 ^ 1728 ≤ M * (10 ^ 15) ^ 1728 := by
+  let R0 := (hstarOddRichPortSystem 9 (by omega) (by omega)).toSepRealisation
+  let R1 := repackSep (a := 4) (b := 2) (by omega) (liftT2a R0)
+  let R2 := repackSep (a := 8) (b := 2) (by omega) (liftT2a R1)
+  let R3 := repackSep (a := 16) (b := 3) (by omega) (liftT3c R2)
+  let R4 := repackSep (a := 48) (b := 3) (by omega) (liftT3c R3)
+  let R5 := repackSep (a := 144) (b := 3) (by omega) (liftT3c R4)
+  have hM : HasIndepSetOfSize (strongPow (cycleGraph 73) 1728) (sumListSizes codeC4b (tupleSz R5.sz 4)) :=
+    hasIndepSet_repackPow (cycleGraph 73) 432 4 _ (by omega) (liftC4b R5)
+  have h0 : ∀ c, mixed_c73_lo0 c * 10 ^ 0 ≤ R0.sz c := by
+    intro c; dsimp only [R0]; rw [hstarOddRichPortSystem_sz]; cases c <;> decide
+  have h1 : ∀ c, mixed_c73_lo1 c * 10 ^ 0 ≤ R1.sz c :=
+    stepLo_tbl tblT2a mixed_c73_lo0 mixed_c73_lo1 R0.sz 0 0 0 (by decide) h0 (by intro c; cases c <;> decide)
+  have h2 : ∀ c, mixed_c73_lo2 c * 10 ^ 0 ≤ R2.sz c :=
+    stepLo_tbl tblT2a mixed_c73_lo1 mixed_c73_lo2 R1.sz 0 0 0 (by decide) h1 (by intro c; cases c <;> decide)
+  have h3 : ∀ c, mixed_c73_lo3 c * 10 ^ 43 ≤ R3.sz c :=
+    stepLo_tbl tblT3c mixed_c73_lo2 mixed_c73_lo3 R2.sz 0 43 43 (by decide) h2 (by intro c; cases c <;> decide)
+  have h4 : ∀ c, mixed_c73_lo4 c * 10 ^ 193 ≤ R4.sz c :=
+    stepLo_tbl tblT3c mixed_c73_lo3 mixed_c73_lo4 R3.sz 43 64 193 (by decide) h3 (by intro c; cases c <;> decide)
+  have h5 : ∀ c, mixed_c73_lo5 c * 10 ^ 643 ≤ R5.sz c :=
+    stepLo_tbl tblT3c mixed_c73_lo4 mixed_c73_lo5 R4.sz 193 64 643 (by decide) h4 (by intro c; cases c <;> decide)
+  have hlo : sumListSizes codeC4b (tupleSz mixed_c73_lo5 4) * 10 ^ 2572 ≤ sumListSizes codeC4b (tupleSz R5.sz 4) :=
+    stepFinal_code codeC4b mixed_c73_lo5 R5.sz 643 2572 (by decide) h5
+  have hu0 := powLe_base 36364949330019131
+  have hu1 := powLe_sq hu0 (sh := 25) (by decide) (U' := 13224095397748588445912648260) (by decide)
+  have hu2 := powLe_sq hu1 (sh := 25) (by decide) (U' := 17487669908875539765324205529965) (by decide)
+  have hu3 := powLe_sq hu2 (sh := 31) (by decide) (U' := 30581859884179102927940155170142) (by decide)
+  have hu4 := powLe_sq hu3 (sh := 31) (by decide) (U' := 93525015397556309475019202615980) (by decide)
+  have hu5 := powLe_sq hu4 (sh := 32) (by decide) (U' := 87469285051131447720426453032924) (by decide)
+  have hu6 := powLe_sq hu5 (sh := 32) (by decide) (U' := 76508758273560873488555884297386) (by decide)
+  have hu7 := powLe_cube hu6 (sh := 64) (by decide) (U' := 44785090942434983817457792402060) (by decide)
+  have hu8 := powLe_cube hu7 (sh := 63) (by decide) (U' := 89825652646431805389301351661520) (by decide)
+  have hu9 := powLe_cube hu8 (sh := 64) (by decide) (U' := 72477156119857440043532681943951) (by decide)
+  exact ⟨sumListSizes codeC4b (tupleSz R5.sz 4), hM, powLe_finish hu9 hlo (by decide) (by decide)⟩
+
+#print axioms t_mixed_c57_lower_bound
+#print axioms t_mixed_c73_lower_bound
+
 end
+
 end InfiniteFamily

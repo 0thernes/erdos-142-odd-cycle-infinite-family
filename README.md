@@ -6,6 +6,15 @@
 
 ---
 
+## Unreleased: credited same-power and mixed-lift improvements
+
+| Cycle | Weisstein's four T3c lifts, then C4b (power 1,296) | Mixed-lift lower bound |
+|---|---:|---:|
+| C57 | 28.362057945182965 | 28.362066152175756 (power 864) |
+| C73 | 36.364902424619381 | 36.364949330019131 (power 1,728) |
+
+Eric W. Weisstein identified the all-T3c improvements. The follow-up mixed search uses one T2a lift for C57 and two for C73, then three T3c lifts and C4b. The four new finite integer existence theorems are public in the Lean module InfiniteFamily. The v1.0.0 challenge types, archival release PDF, C25/C41 bounds and the infinite-family theorem are unchanged. The new results are lower bounds, not exact capacities. Run node verify_mixed.cjs lean/ZeroErrorFrontier/SeparationCalculus.lean for a separate exact replay.
+
 ## Five Kernel-Checked Theorems (Zero-Mathlib Lean 4.35.0, `[propext, Classical.choice, Quot.sound]`)
 
 1. **`Solution.t1_infinite_family_cgr_beat` (Universal All-$j \ge 1$ Infinite Family):**

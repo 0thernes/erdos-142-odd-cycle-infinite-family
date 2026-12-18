@@ -85,12 +85,36 @@ $C_{73}$ & $36.360503711693$ \cite{cgr2003} & $1296$ & \texttt{T3e}$^2$\texttt{,
 Lean~4.35.0 proves the exact finite integer independent-set existence and power inequalities $(t_n)^p \le M \cdot (10^{15})^p$ end-to-end; passing from $\alpha(C_n^{\boxtimes p}) \ge M$ to $\Theta(C_n) \ge M^{1/p}$ uses the definition $\Theta(G) = \sup_d \alpha(G^{\boxtimes d})^{1/d}$ outside Lean. Exact last-digit tightness $(t_n + 1)^p > M \cdot (10^{15})^p$ is verified in \texttt{verify.py}. Prior-work baselines for $C_{41}, C_{57}, C_{73}$ reflect Codenotti--Gerace--Resta (2003) Theorem~1 / Table~1; we did not perform an exhaustive sweep of unpublished private tables beyond the literature cited below, and determining the exact value of $\Theta(C_n)$ for odd $n \ge 7$ remains open.
 \end{remark}
 
+\section{Additive update: stronger bounds for \(C_{57}\) and \(C_{73}\)}
+Eric W.\ Weisstein independently checked the four original numerical
+bounds and identified an improved chain, four \texttt{T3c} lifts followed
+by \texttt{C4b}. At power \(1296\), the resulting bounds are
+\[
+ \Theta(C_{57}) \ge 28.362057945182965,\qquad
+ \Theta(C_{73}) \ge 36.364902424619381.
+\]
+
+Using the same port realization, replacing one or two ternary steps by
+the available binary lift gives
+\[
+ \Theta(C_{57}) \ge 28.362066152175756 \quad (p=864),\qquad
+ \Theta(C_{73}) \ge 36.364949330019131 \quad (p=1728).
+\]
+For \(C_{57}\) the chain is \texttt{T2a} followed by three
+\texttt{T3c} lifts and \texttt{C4b}; for \(C_{73}\) it starts with two
+\texttt{T2a} lifts. Lean proves the four finite independent-set
+existence and exact integer inequalities. An independent integer
+replay checks separations and the last decimal for each selected mixed
+chain. These comparisons concern these constructions; neither exact
+capacity nor optimality over all constructions is asserted. The
+published table above records the original release.
+
 \begin{thebibliography}{9}
 \bibitem{shannon1956} C.~E.~Shannon, \emph{The zero error capacity of a noisy channel}, IRE Trans.\ Inform.\ Theory \textbf{2} (1956), 8--19.
 \bibitem{lovasz1979} L.~Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans.\ Inform.\ Theory \textbf{25} (1979), 1--7.
 \bibitem{cgr2003} B.~Codenotti, I.~Gerace, and G.~Resta, \emph{Some remarks on the Shannon capacity of odd cycles}, Ars Combin.\ \textbf{66} (2003), 243--257.
-\bibitem{bpz2026lean} P.~Buys, S.~Polak, and J.~Zuiddam, \emph{shannon-capacity-lean}, \url{https://github.com/spectra-research/shannon-capacity-lean} (2026).
-\bibitem{donahue2026torus} A.~S.~Donahue, \emph{Zero-Error Torus Frontier}, \url{https://github.com/0thernes/zero-error-torus-frontier} (2026).
+\bibitem{bpz2026lean} P.~Buys, S.~Polak, and J.~Zuiddam, \emph{shannon-capacity-lean}, \href{https://github.com/spectra-research/shannon-capacity-lean}{Lean repository} (2026).
+\bibitem{donahue2026torus} A.~S.~Donahue, \emph{Zero-Error Torus Frontier}, \href{https://github.com/0thernes/zero-error-torus-frontier}{Source repository} (2026).
 \end{thebibliography}
 
 \end{document}
