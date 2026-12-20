@@ -17,8 +17,7 @@ Zero-Mathlib, zero-`sorry`, zero-`native_decide` formalization of:
   upper bound `D^k * ∑_{u ∈ S} ∏_t w(u_t) ≤ (∑_j y_j)^k` for every finite graph `G` and
   separated `k`-code `S ⊆ G^{⊠ k}`, plus concrete sharp barrier on our 625-port `C₂₅` profile.
 - **T3c (`t3c_heterogeneous_composition_and_tables`):**
-  1. **General Multi-Alphabet Two-Sided Heterogeneous Composition Theorem** (directly resolving
-     Tandon `arXiv:2608.30273` Open Problem #2) for arbitrary distinct separation systems
+  1. **General Multi-Alphabet Two-Sided Heterogeneous Composition Theorem** for arbitrary distinct separation systems
      `(Sym1, sep₁)` and `(Sym2, sep₂)` (and arbitrary arity `m` homogeneous/heterogeneous lifts).
   2. **Zero-Mathlib `RichPortSystem` → 7-letter `SepRealisation` theorem**.
   3. **Pure-kernel (ZERO `native_decide`!) admissibility verification** of substitution tables
@@ -503,7 +502,7 @@ theorem c25_g7_barrier_exact (k N : Nat) (f : Fin N → (Fin k → Letter))
   · intro v; cases v <;> decide
   · exact hindep
 
-/-! ### 3. General Multi-Alphabet Two-Sided Heterogeneous Composition (T3c — Tandon Open Problem #2) -/
+/-! ### 3. General Multi-Alphabet Two-Sided Heterogeneous Composition (T3c) -/
 
 /-- A zero-Mathlib realization of an arbitrary finite separation system `(Σ, sep)` in a graph `G`:
 each letter `a : Σ` maps to an independent set of size `sz a` via `emb a : Fin (sz a) → V`,
@@ -598,8 +597,7 @@ theorem dispatchList_mem {α V : Type} (L : List α) (sz : α → Nat)
       rcases ih ⟨k.val - sz hd, by have := k.isLt; simp only [sumListSizes] at this; omega⟩ with ⟨y, hy, r, heq⟩
       exact ⟨y, List.mem_cons_of_mem hd hy, r, heq⟩
 
-/-- **Theorem T3c Part 1 (General Multi-Alphabet Two-Sided Heterogeneous Composition Theorem —
-Resolving Tandon `arXiv:2608.30273` Open Problem #2).**
+/-- **Theorem T3c Part 1 (General Multi-Alphabet Two-Sided Heterogeneous Composition Theorem).**
 Given TWO *distinct* separation systems `(Sym1, sep₁)` realized in `G₁` and `(Sym2, sep₂)` realized in `G₂`,
 and ANY target separation system `(SymP, sep')` with an admissible heterogeneous table
 `T : SymP → List (Sym1 × Sym2)`, the lifted families realize `(SymP, sep')` in `G₁ ⊠ G₂` with exact sizes

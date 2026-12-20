@@ -1,17 +1,16 @@
 cff-version: 1.2.0
 message: "If you use or verify these theorems or certificates, please cite this work as below."
 type: software
-title: "Universal Infinite-Family Odd-Cycle Shannon-Capacity Improvement (C_{16j+9}) and Four 15-Decimal Records (C_25, C_41, C_57, C_73)"
-version: "1.0.0"
-date-released: "2026-12-15"
+title: "Independent sets in strong powers of odd cycles and lower bounds for Shannon capacity"
+version: "1.1.1"
+date-released: "2026-12-20"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"
     orcid: "https://orcid.org/0009-0006-8168-9648"
     affiliation: "Independent Researcher, Spokane, Washington, USA"
-    email: "0_0@0thernes.art"
 repository-code: "https://github.com/0thernes/erdos-142-odd-cycle-infinite-family"
-license: "MIT"
+license: "Apache-2.0"
 keywords:
   - "Shannon capacity"
   - "odd cycles"

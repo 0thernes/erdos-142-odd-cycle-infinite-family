@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
-  name: 'Infinite-Family Odd-Cycle Shannon-Capacity Improvements over Codenotti-Gerace-Resta (2003) and Four World Records (C_25, C_41, C_57, C_73)'
-  description: 'Zero-Mathlib Lean 4.35.0 formalization proving an infinite family of strict improvements over Codenotti-Gerace-Resta (2003) Theorem 1 for every odd cycle C_{16j+9} (j >= 1): alpha(C_{16j+9}^{box 16}) >= (M_k^4 + 6(M_k-2)^2 + 8(M_k-2) + 6) n^8 > (M_k n^2)^4, together with four explicit 15-decimal Shannon-capacity world records: Theta(C_25) >= 12.344900235675682 (p=144), Theta(C_41) >= 20.356925009821411 (p=432), Theta(C_57) >= 28.362024696562072 (p=1296), and Theta(C_73) >= 36.364873243254030 (p=1296).'
+  name: 'Independent sets in strong powers of odd cycles and lower bounds for Shannon capacity'
+  description: 'Lean 4.35.0 finite independent sets in strong powers for every n = 16j + 9 with j >= 1. CurrentBounds.lean collects lower bounds for C25, C41, C57 and C73 at powers 144, 432, 864 and 1728.'
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -21,7 +21,7 @@ classification:
   - 94A24
   - 68V15
 sources:
-- title: 'Infinite-Family Odd-Cycle Shannon-Capacity Improvements over Codenotti-Gerace-Resta (2003) and Four World Records (C_25, C_41, C_57, C_73)'
+- title: 'Independent sets in strong powers of odd cycles and lower bounds for Shannon capacity'
   authors:
   - Alexander Stephen Donahue
   id: https://github.com/0thernes/erdos-142-odd-cycle-infinite-family
@@ -34,13 +34,13 @@ sources:
   - Bruno Codenotti
   - Ivan Gerace
   - Giovanni Resta
-  id: https://doi.org/10.7155/jgaa.00073
+  id: https://combinatorialpress.com/ars-articles/volume-066-ars-articles/some-remarks-on-the-shannon-capacity-of-odd-cycles/
   type: article
-  location: Theorem 1 and Table 1
+  location: Theorem 1, page 246
   relationship: background
   author_endorsement: not-contacted
 status:
-  scope: '5 unconditional zero-Mathlib Lean 4.35.0 theorems certifying strict lower bounds on strong-power independence numbers of odd cycles C_{16j+9} (all j >= 1) and explicit 15-decimal records for C_25, C_41, C_57, C_73. Exact Shannon capacities Theta(C_n) for odd n >= 7 remain open.'
+  scope: 'Five original Palomar comparator targets, with the original power 1296 for C57 and C73. The later refinements and combined theorem are audited separately. The two challenge templates are excluded from the solution counts.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -82,7 +82,7 @@ automation:
     - Gemini (Antigravity)
     framework: Antigravity
     tool_setup: Zero-Mathlib Lean 4.35.0, leanchecker --fresh, exact Python integer verifier with negative controls.
-  notes: AI-assisted research and formalization under human direction; zero sorry, zero native_decide, standard axioms only.
+  notes: AI-assisted research under human direction. Codex extended verification, documentation and the combined theorem. The two challenge templates contain intentionally unfinished statements.
 review:
   status: self-assessed
-  notes: Not externally peer reviewed. Independently verified with Lean 4.35.0, leanchecker --fresh, and exact integer verify.py --controls.
+  notes: Self-assessed preprint. See the verification record for local replay scope. No external review asserted.

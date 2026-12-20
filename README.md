@@ -1,38 +1,54 @@
-# Infinite-Family Odd-Cycle Shannon-Capacity Beat ($C_{16j+9}$, $j \ge 1$) & Four World Records ($C_{25}, C_{41}, C_{57}, C_{73}$)
+# Independent sets in strong powers of odd cycles
 
-**Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
-**ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Date:** December 15, 2026  
-**Status:** Unrefereed research preprint & machine-checked Lean 4.35.0 artifact. Exact $\Theta(C_n)$ for odd $n \ge 7$ remains **OPEN**.
+[Paper (PDF)](dist/Donahue_2026_odd_cycle_infinite_family.pdf) · [LaTeX](paper/main.tex) · [Current Lean theorem](lean/CurrentBounds.lean) · [Proof sources](lean/InfiniteFamily.lean) · [Verification record](VERIFICATION_RECEIPT.txt) · [Changes](CHANGELOG.md)
 
----
+For $j\ge 1$, let $n=16j+9$, $M=(n^2-n-8)/16$ and $m=M-2$. There is an independent set in the sixteenth strong power of $C_n$ of size
 
-## Unreleased: credited same-power and mixed-lift improvements
+$$
+(M^4+6m^2+8m+6)n^8 > (Mn^2)^4.
+$$
 
-| Cycle | Weisstein's four T3c lifts, then C4b (power 1,296) | Mixed-lift lower bound |
-|---|---:|---:|
-| C57 | 28.362057945182965 | 28.362066152175756 (power 864) |
-| C73 | 36.364902424619381 | 36.364949330019131 (power 1,728) |
+The right side is the fourfold product of the fourth-power bound in [Codenotti, Gerace and Resta, Theorem 1, p. 246](https://combinatorialpress.com/article/ars/Volume%20066/volume-66-paper-19.pdf#page=4). The strict inequality holds throughout the family. For four individual cycles, the following constructions give larger lower bounds.
 
-Eric W. Weisstein identified the all-T3c improvements. The follow-up mixed search uses one T2a lift for C57 and two for C73, then three T3c lifts and C4b. The four new finite integer existence theorems are public in the Lean module InfiniteFamily. The v1.0.0 challenge types, archival release PDF, C25/C41 bounds and the infinite-family theorem are unchanged. The new results are lower bounds, not exact capacities. Run node verify_mixed.cjs lean/ZeroErrorFrontier/SeparationCalculus.lean for a separate exact replay.
+| Cycle length | Power | Lower bound on Shannon capacity | Steps before `C4b` |
+|---:|---:|---:|---|
+| 25 | 144 | 12.344900235675682 | `T3c` twice |
+| 41 | 432 | 20.356925009821411 | `T3c` three times |
+| 57 | 864 | 28.362066152175756 | one `T2a` followed by three `T3c` |
+| 73 | 1728 | 36.364949330019131 | two `T2a` followed by three `T3c` |
 
-## Five Kernel-Checked Theorems (Zero-Mathlib Lean 4.35.0, `[propext, Classical.choice, Quot.sound]`)
+Eric W. Weisstein identified the improvement using four `T3c` steps on the last two cycles. The paper compares those results with the original and mixed chains. The substitution method builds on [Buys, Polak and Zuiddam](https://arxiv.org/abs/2607.29681). The search covers a specified collection of tables up to power 3,888. It does not establish global optimality, exact capacity or priority.
 
-1. **`Solution.t1_infinite_family_cgr_beat` (Universal All-$j \ge 1$ Infinite Family):**
-   For EVERY integer $j \ge 1$, setting $k = 2j + 1$, $n = 8k + 1 = 16j + 9$, $M_k = 4k^2 + j = (n^2 - n - 8)/16$, and $m = M_k - 2$:
-   $$\alpha\!\left(C_{16j+9}^{\boxtimes 16}\right) \ge \left(M_k^4 + 6m^2 + 8m + 6\right) n^8 = \left(M_k^4 + 6M_k^2 - 16M_k + 14\right) n^8 > (M_k n^2)^4.$$
-   Strictly improves Codenotti–Gerace–Resta (2003) Theorem 1 across infinitely many odd cycles $C_{25}, C_{41}, C_{57}, C_{73}, C_{89}, \dots$.
-2. **`Solution.t2_c25_new_world_record` ($C_{25}$, $p = 144$, `T3c -> T3c -> C4b`):**
-   $\Theta(C_{25}) \ge \mathbf{12.344900235675682}$ (strictly improves Donahue Nov 2026 MathWorld-cited `12.344196091426841` by `+0.000704`, and CGR 2003 `12.331629` by `+0.013272`).
-3. **`Solution.t3_c41_world_record` ($C_{41}$, $p = 432$, `T3c -> T3c -> T3c -> C4b`):**
-   $\Theta(C_{41}) \ge \mathbf{20.356925009821411}$ (`+0.007977` over CGR 2003 Table 1 `20.348948`).
-4. **`Solution.t4_c57_world_record` ($C_{57}$, $p = 1296$, `T3c -> T3e -> T3c -> T3c -> C4b`):**
-   $\Theta(C_{57}) \ge \mathbf{28.362024696562072}$ (`+0.005651` over CGR 2003 Table 1 `28.356374`).
-5. **`Solution.t5_c73_world_record` ($C_{73}$, $p = 1296$, `T3e -> T3e -> T3c -> T3c -> C4b`):**
-   $\Theta(C_{73}) \ge \mathbf{36.364873243254030}$ (`+0.004370` over CGR 2003 Theorem 1 `36.360504`).
+## What Lean proves
 
-## Verification
+[`Solution.t1_infinite_family_cgr_beat`](lean/Solution.lean) gives the universal finite-set statement. [`OddCycleInfiniteFamily.current_lower_bounds`](lean/CurrentBounds.lean) collects all four rows above. For a displayed decimal $t/10^{15}$ the theorem gives a set of size $S$ with $t^p\le S(10^{15})^p$. Its [distance predicate](lean/PalomarSolution.lean) requires every two distinct indices to differ by cyclic distance at least two somewhere. Taking positive roots and using the defining supremum for capacity is a paper argument.
 
-```bash
+The [original comparator](lean/comparator.json) retains its five targets, including the earlier values for 57 and 73. Identifiers containing `world_record` are historical names. `Challenge.lean` and `PalomarChallenge.lean` each have five deliberately unfinished statements. The default proof modules do not import them. No external registry acceptance or peer review is claimed. This graph result does not resolve Erdős problem #142.
+
+## Reproduce version 1.1.1
+
+Use an unmodified checkout with Python 3.12, Node.js 22 and Elan. The package selects Lean 4.35.0 without Mathlib. From the repository root, run
+
+```sh
+python3 -I -B test_release.py
 python3 -I -B verify.py --controls
-cd lean && lake build && lake env lean -DwarningAsError=true VerifyAxioms.lean && lake env leanchecker --fresh Solution
+node verify_mixed.cjs
+cd lean
+lake build
+cd ..
+python3 -I -B test_release.py --lean
+cd lean
+lake env leanchecker --fresh Solution
+lake env leanchecker --fresh CurrentBounds
 ```
+
+* Python evaluates all eight chains from the paper with integers and rejects a changed polynomial and an incremented target. The upper check at the next decimal applies to the chosen construction.
+* Node checks 4,493 separation pairs, rejects duplicate words in `T2a` and `C4b`, and enumerates 1,224 chains per cycle using `T2a`, `T3c`, `T3e` and terminal codes `C4a` or `C4b`. Both implementations consume the [same tables](lean/ZeroErrorFrontier/SeparationCalculus.lean). The tests compare LF and CRLF input.
+* The standalone audit checks 15 declarations, including the five comparator wrappers and the combined theorem. It requires exactly `propext`, `Classical.choice` and `Quot.sound` on each. The two fresh replays check the original and current entry points.
+* [SHA-256 checksums](CHECKSUMS.sha256) cover the tracked payload except the manifest itself. They identify bytes. For source provenance, compare the Git commit with the release tag. A checksum alone does not authenticate authorship.
+
+Rebuild the paper with `tectonic paper/main.tex`. The [source archive](dist/arxiv_submission.tar.gz) contains the same self-contained `main.tex`. The PDF and source archive are provided for inspection and reuse. Their presence makes no claim of journal or preprint-server acceptance.
+
+## Attribution
+
+Alexander Stephen Donahue, 2026. AI-assisted research, formalization and exposition. Cite the edition in [CITATION.cff](CITATION.cff). [Apache License 2.0](LICENSE).

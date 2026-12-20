@@ -1,5 +1,4 @@
-name: Independent Verification CI (Exact Integer Oracle + Zero-Mathlib Lean 4.35.0)
-
+name: Odd-cycle proof and release checks
 on:
   push:
     branches: [main]
@@ -7,32 +6,38 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-
-      - name: Run exact integer verifier and 2/2 adversarial negative controls
-        run: python3 -I -B verify.py --controls
-
-      - name: Install elan and pinned Lean 4.35.0 toolchain
-        run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Build zero-Mathlib Lean 4.35.0 proofs, audit axioms, and run fresh leanchecker
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Verify checksums, paper sources, eight floors, LF and CRLF, and negative controls
+        run: python3 -I -B test_release.py
+      - name: Build the default proof modules with the pinned toolchain
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Verify all fifteen declaration reports and their axiom lists
+        run: python3 -I -B test_release.py --lean
+      - name: Replay both proof entry points
         working-directory: lean
         run: |
-          lake build
-          lake env lean -DwarningAsError=true VerifyAxioms.lean | tee ../ci_axioms.txt
-          grep -q "Solution.t1_infinite_family_cgr_beat" ../ci_axioms.txt
-          grep -q "Solution.t5_c73_world_record" ../ci_axioms.txt
-          ! grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" ../ci_axioms.txt
           lake env leanchecker --fresh Solution
+          lake env leanchecker --fresh CurrentBounds

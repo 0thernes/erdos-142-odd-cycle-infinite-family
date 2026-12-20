@@ -1,6 +1,6 @@
 name = "odd_cycle_infinite_family"
-version = "1.0.0"
-defaultTargets = ["ZeroErrorFrontier", "InfiniteFamily", "Solution", "PalomarSolution"]
+version = "1.1.1"
+defaultTargets = ["ZeroErrorFrontier", "InfiniteFamily", "Solution", "PalomarSolution", "CurrentBounds"]
 
 [leanOptions]
 autoImplicit = false
@@ -23,3 +23,6 @@ name = "PalomarChallenge"
 
 [[lean_lib]]
 name = "PalomarSolution"
+
+[[lean_lib]]
+name = "CurrentBounds"

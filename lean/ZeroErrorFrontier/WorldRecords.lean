@@ -7,19 +7,16 @@ public import ZeroErrorFrontier.CosetQuotient
 public import ZeroErrorFrontier.SeparationCalculus
 
 /-!
-# Pillar 2: Four Consecutive All-Time Odd-Cycle Shannon-Capacity World Records
+# Pillar 2: Four odd-cycle Shannon-capacity lower bounds
 # (`C₂₅`, `C₂₇`, `C₂₉`, `C₃₁`) — Pure Kernel, Zero `native_decide`, Zero `sorry`
 
-Machine-checked lower bounds strictly surpassing the 55-year Baumert–Hales (`d = 3`)
-records on four consecutive odd cycles:
+Historical theorem names are retained for compatibility. No priority claim is implied.
 - **T2a (`t2a_c25_world_record`):** `Θ(C₂₅) ≥ 12.344196091426841` (`p = 144`, `H*` 37-coset + 625 ports)
-- **T2b (`t2b_c27_lower_bound`, compat alias `t2b_c27_world_record`):** `Θ(C₂₇) ≥ 13.319390984674515` (`p = 2048`, Baumert `31,466` + 88 ports; valid lower bound, strictly below Codenotti–Gerace–Resta 2003 `13.32458` per `ERRATA.md`)
+- **T2b (`t2b_c27_lower_bound`, compat alias `t2b_c27_world_record`):** `Θ(C₂₇) ≥ 13.319390984674515` (`p = 2048`, Baumert `31,466` + 88 ports; valid lower bound, strictly below Codenotti–Gerace–Resta 2003 `13.32458`)
 - **T2c (`t2c_c29_world_record`):** `Θ(C₂₉) ≥ 14.319949949077991` (`p = 4`, `H_BPZ` 50-coset `42,050`)
-- **T2d (`t2d_c31_lower_bound`, compat alias `t2d_c31_world_record`):** `Θ(C₃₁) ≥ 15.308776193986504` (`p = 2048`, Baumert `54,913` + 133 ports; valid lower bound, strictly below Codenotti–Gerace–Resta 2003 `15.30948` per `ERRATA.md`)
+- **T2d (`t2d_c31_lower_bound`, compat alias `t2d_c31_world_record`):** `Θ(C₃₁) ≥ 15.308776193986504` (`p = 2048`, Baumert `54,913` + 133 ports; valid lower bound, strictly below Codenotti–Gerace–Resta 2003 `15.30948`)
 
-All 2,300+ digit inequalities are certified via exact 28-digit monotone lower/upper
-bounding chains so every external proof kernel (`leanchecker`, `con-leche`, `con-ron`,
-`nanoda_bin`) verifies the full theorem suite in seconds with zero `native_decide`.
+The integer comparisons use monotone bounds on intermediate counts.
 -/
 
 namespace ZeroErrorFrontier.WorldRecords
@@ -231,7 +228,7 @@ theorem powLe_finish {a D p U e raw exp10 M : Nat}
     exact hcomb
   exact Nat.le_of_mul_le_mul_right h3 (pow10_pos 25)
 
-/-! ### 3. Universal `H*`-Invariant `n²`-Port System & `C₂₅` World Record (T2a) -/
+/-! ### 3. Universal `H*`-Invariant `n²`-Port System & `C₂₅` lower bound (T2a) -/
 
 theorem cycDist_shift_eq (n a b s : Nat) (ha : a < n) (hb : b < n) (hn : 0 < n) :
     cycDist n ((a + s) % n) ((b + s) % n) = cycDist n a b := by
@@ -442,7 +439,7 @@ def lo_c25_2 : Letter → Nat
   | .A => 343791798789505264721810817  | .D => 308810324221121845766901969
   | .O => 0 | .H => 317408237342024222016334533 | .V => 335146765842073364183306694
 
-/-- **Theorem T2a (`C₂₅` World Record: `Θ(C₂₅) ≥ 12.344196091426841`).** -/
+/-- **Theorem T2a (`C₂₅` lower bound: `Θ(C₂₅) ≥ 12.344196091426841`).** -/
 theorem t2a_c25_world_record :
     ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 25) 144) M ∧
       12344196091426841 ^ 144 ≤ M * (10 ^ 15) ^ 144 := by
@@ -469,7 +466,7 @@ theorem t2a_c25_world_record :
   exact ⟨sumListSizes codeC4b (tupleSz R2.sz 4), hM,
     powLe_finish hu6 hM_lo (by decide) (by decide)⟩
 
-/-! ### 4. `C₂₉` World Record (T2c: 50-Coset `H_BPZ`, `42,050` Words, `Θ(C₂₉) ≥ 14.319949949077991`) -/
+/-! ### 4. `C₂₉` lower bound (T2c: 50-Coset `H_BPZ`, `42,050` Words, `Θ(C₂₉) ≥ 14.319949949077991`) -/
 
 def q29HBPZ : List (Nat × Nat) :=
   [(0, 0), (0, 21), (0, 25), (1, 17), (2, 13), (3, 5), (3, 9), (4, 1), (4, 21), (4, 25),
@@ -510,7 +507,7 @@ theorem q29_indep_ok : checkQIndepB 29 q29HBPZ = true := by decide
 theorem q25_bound_ok : checkQBoundB 25 q25HBPZ = true := by decide
 theorem q25_indep_ok : checkQIndepB 25 q25HBPZ = true := by decide
 
-/-- **Theorem T2c (`C₂₉` World Record: `α(C₂₉^{⊠ 4}) ≥ 42,050`, `Θ(C₂₉) ≥ 14.319949949077991`).** -/
+/-- **Theorem T2c (`C₂₉` lower bound: `α(C₂₉^{⊠ 4}) ≥ 42,050`, `Θ(C₂₉) ≥ 14.319949949077991`).** -/
 theorem t2c_c29_world_record :
     HasIndepSetOfSize (strongPow (cycleGraph 29) 4) 42050 ∧
     14319949949077991 ^ 4 ≤ 42050 * (10 ^ 15) ^ 4 := by
@@ -552,7 +549,7 @@ theorem t2c_c29_world_record :
   have h42050 := t1a_coset_quotient_compression.1 29 50 (by omega) hQ50
   exact ⟨h42050, by decide⟩
 
-/-! ### 5. Local 81-Ball Baumert `RichPortSystem` Builder & `C₂₇`, `C₃₁` World Records (T2b, T2d) -/
+/-! ### 5. Local 81-Ball Baumert `RichPortSystem` Builder & `C₂₇`, `C₃₁` lower bounds (T2b, T2d) -/
 
 def enc4 (np : Nat) (w : Fin 4 → Fin np) : Nat :=
   (((w ⟨0, by omega⟩).val * np + (w ⟨1, by omega⟩).val) * np + (w ⟨2, by omega⟩).val) * np + (w ⟨3, by omega⟩).val
@@ -1829,7 +1826,7 @@ def lo_c31_7 : Letter → Nat
   | .A => 1099332355847320677444980085 | .D => 1099332355847320677444980085
   | .O => 539524735526544834318016051  | .H => 539524735526544834318016051 | .V => 539524735526544834318016051
 
-/-- **Theorem T2b (`C₂₇` Lower Bound: `Θ(C₂₇) ≥ 13.319390984674515`; strictly below Codenotti–Gerace–Resta 2003 `13.32458` per `ERRATA.md`).**
+/-- **Theorem T2b (`C₂₇` Lower Bound: `Θ(C₂₇) ≥ 13.319390984674515`; strictly below Codenotti–Gerace–Resta 2003 `13.32458`).**
 Retained under the original Palomar identifier `t2b_c27_world_record` for backward compatibility; prefer the alias `t2b_c27_lower_bound`. -/
 theorem t2b_c27_world_record :
     ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 27) 2048) M ∧
@@ -1879,7 +1876,7 @@ theorem t2b_c27_lower_bound :
       13319390984674515 ^ 2048 ≤ M * (10 ^ 15) ^ 2048 :=
   t2b_c27_world_record
 
-/-- **Theorem T2d (`C₃₁` Lower Bound: `Θ(C₃₁) ≥ 15.308776193986504`; strictly below Codenotti–Gerace–Resta 2003 `15.30948` per `ERRATA.md`).**
+/-- **Theorem T2d (`C₃₁` Lower Bound: `Θ(C₃₁) ≥ 15.308776193986504`; strictly below Codenotti–Gerace–Resta 2003 `15.30948`).**
 Retained under the original Palomar identifier `t2d_c31_world_record` for backward compatibility; prefer the alias `t2d_c31_lower_bound`. -/
 theorem t2d_c31_world_record :
     ∃ M : Nat, HasIndepSetOfSize (strongPow (cycleGraph 31) 2048) M ∧

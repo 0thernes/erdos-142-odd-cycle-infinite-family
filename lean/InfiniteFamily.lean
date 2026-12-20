@@ -8,20 +8,13 @@ public import ZeroErrorFrontier.SeparationCalculus
 public import ZeroErrorFrontier.WorldRecords
 
 /-!
-# Infinite-Family Odd-Cycle Shannon-Capacity Beat (`C_{16j+9}`, `j ≥ 1`) & Four World Records
-# (`C₂₅`, `C₄₁`, `C₅₇`, `C₇₃`) — Pure Zero-Mathlib Lean 4.35.0, Zero `sorry`, Zero `native_decide`
+# Independent sets in odd-cycle strong powers
 
-1. **Universal Infinite-Family Theorem (`t1_infinite_family_cgr_beat`):**
-   For EVERY integer `j ≥ 1`, setting `k = 2j + 1`, `n = 8k + 1 = 16j + 9`, `M = hstarM k = 4k^2 + j`,
-   and `m = M - 2`:
-   `α(C_n^{⊠ 16}) ≥ ((m + 2)^4 + (6*m^2 + 8*m + 6)) * (n^2)^4 > (M * n^2)^4`,
-   strictly surpassing Codenotti–Gerace–Resta (2003) Theorem 1 for infinitely many odd cycles
-   `C_{25}, C_{41}, C_{57}, C_{73}, C_{89}, ...` simultaneously.
-2. **Four Explicit 15-Decimal World Records:**
-   - `C₂₅` (`p = 144`, `T3c -> T3c -> C4b`): `Θ(C₂₅) ≥ 12.344900235675682` (strictly beats Donahue Nov 2026 MathWorld `12.344196091426841`)
-   - `C₄₁` (`p = 432`, `T3c^3 -> C4b`):      `Θ(C₄₁) ≥ 20.356925009821411` (`+0.007977` over CGR 2003 Table 1)
-   - `C₅₇` (`p = 1296`, `T3c->T3e->T3c^2->C4b`): `Θ(C₅₇) ≥ 28.362024696562072` (`+0.005651` over CGR 2003 Table 1)
-   - `C₇₃` (`p = 1296`, `T3e^2->T3c^2->C4b`):    `Θ(C₇₃) ≥ 36.364873243254030` (`+0.004370` over CGR 2003 Theorem 1)
+For j ≥ 1, k = 2j+1, n = 8k+1, M = 4k²+j and m = M−2, the construction
+has size (M⁴ + 6m² + 8m + 6)n⁸ in dimension 16, strictly above (Mn²)⁴.
+The original four numerical theorem names remain for compatibility.
+For C57 and C73, see the later all-T3c and mixed-lift theorems below.
+The capacity interpretation and attribution are discussed in the paper.
 -/
 
 namespace InfiniteFamily

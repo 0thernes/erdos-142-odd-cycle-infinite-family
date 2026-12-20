@@ -1,26 +1,25 @@
-# Verification Receipt — Infinite Odd-Cycle Shannon-Capacity Family & Four World Records
-Date: 2026-12-15 UTC
-Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+Odd-cycle strong powers, edition 1.1.1
+Tested 20 December 2026. See README.md for the complete command sequence.
 
-## 1. Exact Zero-Float Python Verifier (`python3 -I -B verify.py --controls`)
-=== VERIFYING INFINITE FAMILY (j=1..50) AND 4 EXPLICIT RECORDS ===
-  [PASS] C_25 (p= 144, ['T3c', 'T3c', 'C4b']): Theta(C_25) >= 12.344900235675682 (exact 15-dec floor, 158 digits)
-  [PASS] C_41 (p= 432, ['T3c', 'T3c', 'T3c', 'C4b']): Theta(C_41) >= 20.356925009821411 (exact 15-dec floor, 566 digits)
-  [PASS] C_57 (p=1296, ['T3c', 'T3e', 'T3c', 'T3c', 'C4b']): Theta(C_57) >= 28.362024696562072 (exact 15-dec floor, 1883 digits)
-  [PASS] C_73 (p=1296, ['T3e', 'T3e', 'T3c', 'T3c', 'C4b']): Theta(C_73) >= 36.364873243254030 (exact 15-dec floor, 2023 digits)
-=== RUNNING 2 ADVERSARIAL NEGATIVE CONTROLS ===
-  [CONTROL 1 REJECTED OK] C_25 target +1 ULP: C_25 lower bound failed: 12344900235675683^144 > M*10^(15*144)
-  [CONTROL 2 REJECTED OK] tampered polynomial surplus: polynomial mismatch at j=1
-ALL 2/2 NEGATIVE CONTROLS REJECTED AS REQUIRED.
+Lean 4.35.0
+  lake build builds the default proof modules and excludes both challenge templates.
+  The 15 declarations in lean/VerifyAxioms.lean report only propext,
+  Classical.choice and Quot.sound. Five are historical Solution statements,
+  four are refinements, five are the original Palomar wrappers and one
+  combines all current rows in cyclic-distance form.
+  Local lake env leanchecker --fresh returned exit 0 for both Solution and
+  CurrentBounds. Check the workflow on the release commit for hosted results.
 
-## 2. Zero-Mathlib Lean 4.35.0 Build, Axiom Audit & Fresh Leanchecker
->>> lake build
-Build completed successfully (12 jobs).
->>> lake env lean -DwarningAsError=true VerifyAxioms.lean
-'Solution.t1_infinite_family_cgr_beat' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Solution.t2_c25_new_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Solution.t3_c41_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Solution.t4_c57_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Solution.t5_c73_world_record' depends on axioms: [propext, Classical.choice, Quot.sound]
->>> lake env leanchecker --fresh Solution
-EXIT 0 (ALL INFINITE-FAMILY LEAN + LEANCHECKER CHECKS PASSED)
+Exact arithmetic
+  All eight printed 15-place targets satisfy t^p <= S * 10^(15p) < (t+1)^p.
+  These are bounds for the selected constructions. The right inequality
+  does not provide an upper bound for Shannon capacity.
+  Python rejects a modified polynomial and a one-unit increase for C25.
+  Node checks 4,493 pair separations and 1,224 chains on each cycle.
+  Duplicate-word mutations in T2a and C4b are rejected.
+
+Scope
+  The integer replays read the same source tables. The graph construction
+  and the universal statement are proved in Lean. The real supremum argument
+  is in the paper. This is a reproducibility record, not a third-party signature.
+  For exact payload hashes see CHECKSUMS.sha256.

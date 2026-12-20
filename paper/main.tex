@@ -1,120 +1,194 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
-\usepackage{hyperref}
-
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{remark}[theorem]{Remark}
-
-\title[Infinite-Family Odd-Cycle Shannon-Capacity Improvements]{An Infinite Family of Odd-Cycle Shannon-Capacity Improvements\\over Codenotti--Gerace--Resta (2003) and Four Machine-Checked World Records ($C_{25}, C_{41}, C_{57}, C_{73}$)}
-
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Lower bounds for odd cycles]{Independent sets in strong powers of odd cycles\\
+and lower bounds for Shannon capacity}
 \author{Alexander Stephen Donahue}
-\address{Independent Researcher, Spokane, Washington, USA}
-\email{0\_0@0thernes.art}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Preprint (not peer reviewed). AI coding and proof-engineering assistants were used during authoring, substitution-chain search, and Lean 4 formalization; all theorems are machine-checked from scratch in zero-Mathlib Lean 4.35.0 and replayed by \texttt{leanchecker --fresh}.}
-\date{December 15, 2026}
-
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Preprint, version 1.1.1. AI assistants contributed to the search, formalization,
+exposition and verification tooling. This work has not undergone external peer review.}
+\date{December 20, 2026}
+\setlength{\emergencystretch}{1.6em}
 \begin{document}
-
 \begin{abstract}
-We establish an infinite family of strict improvements over the fourth-power odd-cycle independent-set theorem of Codenotti, Gerace, and Resta (2003), together with four explicit 15-decimal machine-checked Shannon-capacity lower bounds, all formally verified end-to-end in standalone zero-Mathlib Lean~4.35.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, independently replayed by \texttt{leanchecker --fresh}). Specifically, for every integer $j \ge 1$, setting $k = 2j + 1$, $n = 8k + 1 = 16j + 9$, and $M_k = 4k^2 + j = (n^2 - n - 8)/16$, composing the $H^*$-invariant $n^2$-port system with the 57-word Buys--Polak--Zuiddam code \texttt{C4b} produces an explicit independent set in $C_n^{\boxtimes 16}$ of exact cardinality
-\[
-  \alpha\!\left(C_{16j+9}^{\boxtimes 16}\right)
-  \ge \bigl(M_k^4 + 6(M_k - 2)^2 + 8(M_k - 2) + 6\bigr)\, n^8
-  > (M_k n^2)^4 \qquad (\forall j \ge 1),
-\]
-strictly surpassing the $16$th-power lift of Codenotti--Gerace--Resta Theorem~1 across infinitely many odd cycles $C_{25}, C_{41}, C_{57}, C_{73}, C_{89}, \dots$. Optimizing iterated substitution chains over the Buys--Polak--Zuiddam tables \texttt{T3c}, \texttt{T3e}, and \texttt{C4b} yields four kernel-certified 15-decimal lower bounds:
-$\Theta(C_{25}) \ge 12.344900235675682$ ($p = 144$, improving our November~2026 MathWorld-cited bound $12.344196091426841$ by $+0.000704$),
-$\Theta(C_{41}) \ge 20.356925009821411$ ($p = 432$, $+0.007977$ over CGR~2003),
-$\Theta(C_{57}) \ge 28.362024696562072$ ($p = 1296$, $+0.005651$ over CGR~2003), and
-$\Theta(C_{73}) \ge 36.364873243254030$ ($p = 1296$, $+0.004370$ over CGR~2003).
-Determining the exact Shannon capacity $\Theta(C_n)$ for any odd $n \ge 7$ remains open.
+For every integer $j\ge1$ we construct an independent set in the
+sixteenth strong power of $C_{16j+9}$ larger than the fourth tensor power
+of the Codenotti--Gerace--Resta construction. We then combine binary and
+ternary substitutions to obtain lower bounds for four individual cycles.
+For $C_{57}$, using a binary substitution reduces the dimension from
+$1296$ to $864$ while increasing the bound. Lean checks the existence and
+integer size inequalities. The passage to real roots is given here.
 \end{abstract}
-
 \maketitle
-
-\section{Main Theorems}
-
-For an odd integer $n \ge 5$, let $C_n$ denote the $n$-cycle and $\Theta(C_n) = \sup_{d \ge 1} \alpha(C_n^{\boxtimes d})^{1/d}$ its Shannon capacity \cite{shannon1956,lovasz1979}. Codenotti, Gerace, and Resta \cite[Theorem~1 and Table~1]{cgr2003} established the fourth-power lower bound $\alpha(C_n^{\boxtimes 4}) \ge M_k n^2$ for every $n = 8k + 1$ with odd $k \ge 3$, where $M_k = 4k^2 + \lfloor k/2 \rfloor = (n^2 - n - 8)/16$. Following the coset-quotient $H^* = \langle(1,0,0,2),(0,1,0,4)\rangle$ port construction of \cite{donahue2026torus} and the 7-letter separation calculus (\texttt{T3c}, \texttt{T3e}, \texttt{C4b}) of Buys, Polak, and Zuiddam \cite{bpz2026lean}, we prove:
-
-\begin{theorem}[Universal Infinite-Family Improvement over CGR 2003 Theorem 1]\label{thm:inf}
-For every integer $j \ge 1$, let $k = 2j + 1$, $n = 8k + 1 = 16j + 9$, $M_k = 4k^2 + j$, and $m = M_k - 2$. Then
+\section{The comparison}
+Two distinct words in $(\mathbb Z/n\mathbb Z)^p$ are adjacent in
+$C_n^{\boxtimes p}$ if their cyclic distances are at most one in every
+coordinate. Thus the words in an independent set must be separated by
+distance at least two somewhere in every pair. Write $\alpha$ for the
+independence number and use the strong-product convention
 \[
-  \alpha\!\left(C_n^{\boxtimes 16}\right)
-  \ge \bigl(M_k^4 + 6m^2 + 8m + 6\bigr)\, n^8
-  = \bigl(M_k^4 + 6M_k^2 - 16M_k + 14\bigr)\, n^8
-  > (M_k n^2)^4.
+ \Theta(G)=\sup_{p\ge1}\alpha(G^{\boxtimes p})^{1/p}
 \]
-Consequently, $\Theta(C_{16j+9}) > (M_k n^2)^{1/4}$ for every $j \ge 1$.
+for Shannon capacity \cite{shannon}. Fix $j\ge1$ and put
+\[
+ k=2j+1,\quad n=8k+1,\quad M=4k^2+j=(n^2-n-8)/16,\quad m=M-2.
+\]
+Codenotti, Gerace and Resta \cite[Theorem 1, p.~246]{cgr} take $n=k2^d+1$
+with $k$ odd. At $d=3$ their bound is
+$(n/2)^4-\frac12((n/2)^3+n^2)=Mn^2$ in dimension four.
+Taking four independent copies gives the benchmark $(Mn^2)^4$ in
+dimension sixteen.
+\begin{theorem}\label{thm:family}
+There is an independent set in $C_n^{\boxtimes16}$ of cardinality
+\[
+ N=(M^4+6m^2+8m+6)n^8>(Mn^2)^4.
+\]
+In particular $\Theta(C_n)\ge N^{1/16}>(Mn^2)^{1/4}$.
 \end{theorem}
-
 \begin{proof}
-By \texttt{WorldRecords.hstarOddRichPortSystem}, for every odd $k \ge 3$ the $H^*$-coset staircase realizes a 7-letter separation system in $C_n^{\boxtimes 4}$ with exact class cardinalities $B = (M_k - 1)n^2$, $N = (M_k - 2)n^2$, and $A = D = O = H = V = n^2$. Applying the terminal 4-word code \texttt{C4b} (57 words) and flattening $(C_n^{\boxtimes 4})^{\boxtimes 4} \simeq C_n^{\boxtimes 16}$ yields an independent set of exact size $P(m) \cdot n^8$, where direct polynomial expansion over the 57 words of \texttt{C4b} with $B = m + 1$, $N = m$, and $A=D=O=H=V=1$ gives
+We use seven families of length-four words indexed by
+$B,N,A,D,O,H,V$ (here the letter $N$ is a label). The formal construction
+\code{hstarOddRichPortSystem} in \code{WorldRecords.lean} supplies their
+sizes, in that order, as
 \[
-  P(m) = m^4 + 8m^3 + 30m^2 + 40m + 22
-       = (m + 2)^4 + (6m^2 + 8m + 6)
-       > (m + 2)^4 = M_k^4.
+ w=n^2(m+1,m,1,1,1,1,1).
 \]
-All steps are kernel-checked for arbitrary $j \ge 1$ in \texttt{Solution.t1\_infinite\_family\_cgr\_beat}.
+The construction and pairwise distance checks are in the accompanying
+Lean source \cite{code}. Each family is independent. Certain pairs of labels
+are declared separated, meaning every word of one family is separated
+from every word of the other. The declaration \code{Letter.sep} lists the
+ordered pairs used in the construction.
+
+Here are explicit coordinates for the initial families. Use the quotient
+points $P_t=(y_t,z_t)$ for $0\le t<M$. Let $r$ be the remainder of $t$
+modulo $k$, let $[E]$ be one when $E$ holds and zero otherwise, and put
+\begin{align*}
+ y_t&=\begin{cases}2\lfloor t/k\rfloor+[r>j],& t<4k^2,\\
+                    8k,& t\ge4k^2,\end{cases}\\
+ z_t&=\left(8t+\sum_{\ell=0}^3[t>\ell k^2]\right)\bmod n.
+\end{align*}
+Write $X_t=P_t+(1,-1)$ modulo $n$ and $b=4k^2-j-1$.
+For $B$ use the points $P_t$ except $P_0$. For the label $N$ use the
+points $X_t$ except $X_0,X_b$. For $A,D,O,H,V$ use the singletons
+$X_0,X_b,(0,0),(-1,0),(0,0)$ respectively. Each point $(y,z)$ lifts to
+the $n^2$ words
+\[
+ (u,v,y,2u+4v+z),\qquad u,v\in\mathbb Z/n\mathbb Z.
+\]
+If lifted words conflict, the quotient coordinates have cyclic distances
+at most one and seven, respectively. Indeed the last coordinate
+contributes at most one and the changes in $2u+4v$ at most six.
+Within one point, two conflicting words would have increments
+$\delta u,\delta v\in\{-1,0,1\}$ and $|2\delta u+4\delta v|\le1$,
+forcing both to vanish. Here $n\ge25$ excludes wraparound of the small
+increments. The formal checks in \code{CosetQuotient.lean} and
+\code{WorldRecords.lean} verify the remaining inequalities for distinct
+points. The required separated pairs, up to order, are
+\[
+ BO,\ BH,\ BV,\ NA,\ ND,\ NO,\ NH,\ NV,\ AD,\ AH,\ DV.
+\]
+In particular $O$ and $V$ have the same realization. This causes no
+double counting because they are never required to separate each other.
+\par
+For a label word $u$ take the product of its families. It has size
+$\prod_i w_{u_i}$ and is independent by the first block in which two
+words differ. Products of different label words are disjoint and mutually
+separated whenever some position has a separated pair of labels.
+The terminal code \code{C4b} consists of 57 words of length four satisfying
+this condition. This is the substitution method of \cite{bpz}.
+Summing the products and removing the common factor $n^8$ gives
+\[
+ P(m)=m^4+8m^3+30m^2+40m+22=(m+2)^4+6m^2+8m+6.
+\]
+For an arithmetic check, both expressions have degree at most four, and
+evaluation at $m=0,1,2,3,4$ suffices. The surplus is positive even at
+$m=0$. Taking positive sixteenth roots gives the capacity comparison.
 \end{proof}
-
-\begin{theorem}[Four Machine-Checked 15-Decimal Lower Bounds]\label{thm:four}
-There exist explicit independent sets in $C_n^{\boxtimes p}$ certifying the four integer inequalities in Table~\ref{tab:records} (all proved inside Lean~4.35.0 via 32-digit monotone scaling certificates with zero \texttt{native\_decide}).
-\end{theorem}
-
-\begin{table}[h]
+\section{Numerical bounds and their scope}
+Before applying \code{C4b}, one can replace each family by products from
+a row of a substitution table. The within-row and between-row separation
+conditions preserve the preceding argument. For a table $T$ with arity
+$a$, a step multiplies the current dimension by $a$ and replaces each
+weight by
+\[
+ w'_x=\sum_{u\in T(x)}\prod_{i=1}^{a}w_{u_i}.
+\]
+Use $A=\code{T2a}$, $B=\code{T3c}$ and $E=\code{T3e}$ as table names in
+Table~\ref{tab:bounds}, independently of the letter labels. Read from
+left to right, then apply \code{C4b}. Thus $AB^3$ gives $4\cdot2\cdot3^3\cdot4=864$.
+\begin{table}[ht]
 \centering
-\small
-\caption{Kernel-checked lower bounds for $C_{25}, C_{41}, C_{57}, C_{73}$ versus prior published baselines.}
-\label{tab:records}
-\begin{tabular}{@{}llllll@{}}
+\caption{Finite construction bounds. Each decimal is $t/10^{15}$. The
+first four rows give the strongest of the listed bounds for each cycle.}
+\label{tab:bounds}
+\begin{tabular}{@{}rrclr@{}}
 \toprule
-Cycle & Prior baseline & Power $p$ & Chain & Certified 15-decimal bound & Gain \\
+$n$ & $p$ & Steps & Construction & Lower bound \\
 \midrule
-$C_{25}$ & $12.344196091426841$ \cite{donahue2026torus} & $144$ & \texttt{T3c,T3c,C4b} & $\mathbf{12.344900235675682}$ & $+0.000704$ \\
-$C_{41}$ & $20.348948436537$ \cite{cgr2003} & $432$ & \texttt{T3c}$^3$\texttt{,C4b} & $\mathbf{20.356925009821411}$ & $+0.007977$ \\
-$C_{57}$ & $28.356374077815$ \cite{cgr2003} & $1296$ & \texttt{T3c,T3e,T3c}$^2$\texttt{,C4b} & $\mathbf{28.362024696562072}$ & $+0.005651$ \\
-$C_{73}$ & $36.360503711693$ \cite{cgr2003} & $1296$ & \texttt{T3e}$^2$\texttt{,T3c}$^2$\texttt{,C4b} & $\mathbf{36.364873243254030}$ & $+0.004370$ \\
+25 & 144 & $B^2$ & Original & 12.344900235675682\\
+41 & 432 & $B^3$ & Original & 20.356925009821411\\
+57 & 864 & $AB^3$ & Mixed & 28.362066152175756\\
+73 & 1728 & $A^2B^3$ & Mixed & 36.364949330019131\\
+\midrule
+57 & 1296 & $BEB^2$ & Original & 28.362024696562072\\
+73 & 1296 & $E^2B^2$ & Original & 36.364873243254030\\
+57 & 1296 & $B^4$ & Weisstein & 28.362057945182965\\
+73 & 1296 & $B^4$ & Weisstein & 36.364902424619381\\
 \bottomrule
 \end{tabular}
 \end{table}
+\begin{theorem}
+For every row in Table~\ref{tab:bounds} there exists an independent set
+of size $S$ in $C_n^{\boxtimes p}$ with $t^p\le S(10^{15})^p$.
+\end{theorem}
+\begin{proof}
+Apply the indicated substitutions to $w$ and sum over \code{C4b}.
+The resulting integer inequalities are proved in \code{InfiniteFamily.lean}
+by lower bounds on the intermediate weights. These are valid since all
+coefficients and weights in the recurrence are nonnegative. The exact
+integer replay in \code{verify.py} also checks $S(10^{15})^p<(t+1)^p$
+for each constructed size. The upper inequality determines the last
+printed digit for this construction alone.
+\end{proof}
+Taking positive $p$th roots and using the defining supremum gives
+$\Theta(C_n)\ge t/10^{15}$. Eric W.~Weisstein identified the fourfold
+\code{T3c} improvement for $C_{57}$ and $C_{73}$. The mixed substitutions
+then give larger values in both cases. The comparisons do not establish
+exact capacity, global optimality or publication priority.
+\section{Reproduction}
+Use the versioned source in \cite{code}. The first command below checks
+the eight fixed chains. The second enumerates chains using the three
+substitutions and two terminal codes up to dimension $3888$.
+\begin{verbatim}
+python3 -I -B verify.py --controls
+node verify_mixed.cjs
+\end{verbatim}
+\noindent Both read the literal Lean tables,
+so these checks share inputs. They do not independently prove the initial
+port realization.
 
-\begin{remark}[Epistemic Boundaries]
-Lean~4.35.0 proves the exact finite integer independent-set existence and power inequalities $(t_n)^p \le M \cdot (10^{15})^p$ end-to-end; passing from $\alpha(C_n^{\boxtimes p}) \ge M$ to $\Theta(C_n) \ge M^{1/p}$ uses the definition $\Theta(G) = \sup_d \alpha(G^{\boxtimes d})^{1/d}$ outside Lean. Exact last-digit tightness $(t_n + 1)^p > M \cdot (10^{15})^p$ is verified in \texttt{verify.py}. Prior-work baselines for $C_{41}, C_{57}, C_{73}$ reflect Codenotti--Gerace--Resta (2003) Theorem~1 / Table~1; we did not perform an exhaustive sweep of unpublished private tables beyond the literature cited below, and determining the exact value of $\Theta(C_n)$ for odd $n \ge 7$ remains open.
-\end{remark}
-
-\section{Additive update: stronger bounds for \(C_{57}\) and \(C_{73}\)}
-Eric W.\ Weisstein independently checked the four original numerical
-bounds and identified an improved chain, four \texttt{T3c} lifts followed
-by \texttt{C4b}. At power \(1296\), the resulting bounds are
-\[
- \Theta(C_{57}) \ge 28.362057945182965,\qquad
- \Theta(C_{73}) \ge 36.364902424619381.
-\]
-
-Using the same port realization, replacing one or two ternary steps by
-the available binary lift gives
-\[
- \Theta(C_{57}) \ge 28.362066152175756 \quad (p=864),\qquad
- \Theta(C_{73}) \ge 36.364949330019131 \quad (p=1728).
-\]
-For \(C_{57}\) the chain is \texttt{T2a} followed by three
-\texttt{T3c} lifts and \texttt{C4b}; for \(C_{73}\) it starts with two
-\texttt{T2a} lifts. Lean proves the four finite independent-set
-existence and exact integer inequalities. An independent integer
-replay checks separations and the last decimal for each selected mixed
-chain. These comparisons concern these constructions; neither exact
-capacity nor optimality over all constructions is asserted. The
-published table above records the original release.
-
+The Lean~4.35.0 package has no Mathlib dependency. In \code{lean/}, run
+\code{lake build}, then \code{lake env lean VerifyAxioms.lean}.
+The theorem \code{current\_lower\_bounds} packages the first four rows using
+cyclic distance. The historical five-target challenge is retained separately.
+The two challenge templates contain holes and are excluded from the proof
+build. Run \code{lake env leanchecker --fresh Solution} and repeat with
+\code{CurrentBounds}. The repository documents the exact test coverage.
 \begin{thebibliography}{9}
-\bibitem{shannon1956} C.~E.~Shannon, \emph{The zero error capacity of a noisy channel}, IRE Trans.\ Inform.\ Theory \textbf{2} (1956), 8--19.
-\bibitem{lovasz1979} L.~Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans.\ Inform.\ Theory \textbf{25} (1979), 1--7.
-\bibitem{cgr2003} B.~Codenotti, I.~Gerace, and G.~Resta, \emph{Some remarks on the Shannon capacity of odd cycles}, Ars Combin.\ \textbf{66} (2003), 243--257.
-\bibitem{bpz2026lean} P.~Buys, S.~Polak, and J.~Zuiddam, \emph{shannon-capacity-lean}, \href{https://github.com/spectra-research/shannon-capacity-lean}{Lean repository} (2026).
-\bibitem{donahue2026torus} A.~S.~Donahue, \emph{Zero-Error Torus Frontier}, \href{https://github.com/0thernes/zero-error-torus-frontier}{Source repository} (2026).
+\bibitem{bpz} P.~Buys, S.~Polak and J.~Zuiddam,
+\emph{Lean-verified lower bounds for the Shannon capacity of odd cycles},
+\href{https://arxiv.org/abs/2607.29681}{arXiv:2607.29681} (2026).
+\bibitem{cgr} B.~Codenotti, I.~Gerace and G.~Resta,
+\href{https://combinatorialpress.com/ars-articles/volume-066-ars-articles/some-remarks-on-the-shannon-capacity-of-odd-cycles/}{\emph{Some remarks on the Shannon capacity of odd cycles}},
+Ars Combin.\ \textbf{66} (2003), 243--257.
+\bibitem{code} A.~S.~Donahue,
+\href{https://github.com/0thernes/erdos-142-odd-cycle-infinite-family/tree/v1.1.1}{\emph{Odd-cycle strong powers, proof sources and verification scripts}},
+version 1.1.1 (2026).
+\bibitem{shannon} C.~E.~Shannon, \emph{The zero error capacity of a noisy channel},
+IRE Trans.\ Inform.\ Theory \textbf{2} (1956), 8--19.
 \end{thebibliography}
-
 \end{document}
